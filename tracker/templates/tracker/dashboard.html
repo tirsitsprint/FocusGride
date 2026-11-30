@@ -1,0 +1,30 @@
+{% extends "tracker/base.html" %}
+{% block title %}Dashboard · FocusGrid{% endblock %}
+
+{% block content %}
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-label">Total focus</span>
+      <span class="stat-value">{{ total_minutes }}<small>min</small></span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Habits done</span>
+      <span class="stat-value">{{ done_count }}<small>/{{ habit_total }}</small></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Recent sessions</h2>
+    <ul class="session-list">
+      {% for s in today_sessions %}
+        <li>
+          <span class="s-name">{{ s.task_name }}</span>
+          <span class="s-cat">{{ s.get_category_display }}</span>
+          <span class="s-min">{{ s.actual_minutes }}m</span>
+        </li>
+      {% empty %}
+        <li class="muted">No sessions yet — start one.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
