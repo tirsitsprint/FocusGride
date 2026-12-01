@@ -1,0 +1,36 @@
+﻿{% extends "tracker/base.html" %}
+{% block title %}Habits · FocusGrid{% endblock %}
+{% block content %}
+  <section class="card">
+    <div class="card-head">
+      <h2>Today's habits</h2>
+      <span class="muted">{{ today }}</span>
+    </div>
+    <ul class="habit-list" id="habit-list">
+      {% csrf_token %}
+      {% for habit in habits %}
+        <li class="habit-row" data-habit-id="{{ habit.id }}">
+          <span class="habit-icon">{{ habit.icon }}</span>
+          <span class="habit-name">{{ habit.name }}</span>
+          <span class="habit-status" data-status="{{ habit.today_status|default:'' }}">
+            {% if habit.today_status == 'done' %}✓ done
+            {% elif habit.today_status == 'partial' %}◐ partial
+            {% elif habit.today_status == 'missed' %}✗ missed
+            {% else %}—{% endif %}
+          </span>
+          <span class="habit-buttons">
+            <button class="chip chip-done" data-status="done">Done</button>
+            <button class="chip chip-partial" data-status="partial">Partial</button>
+            <button class="chip chip-missed" data-status="missed">Missed</button>
+          </span>
+        </li>
+      {% empty %}
+        <li class="muted">No habits yet — add some via the admin panel.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Last 30 days</h2></div>
+    <div class="habit-strip" id="habit-strip"></div>
+  </section>
+{% endblock %}

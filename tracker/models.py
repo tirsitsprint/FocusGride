@@ -36,10 +36,11 @@ class HabitLog(models.Model):
 
     class Meta:
         unique_together = ("habit", "date")
+        ordering = ["date"]
+        indexes = [models.Index(fields=["date"])]
 
     def __str__(self):
         return f"{self.habit.name} — {self.date} — {self.status}"
-
 
 class Session(models.Model):
     """One focus block."""

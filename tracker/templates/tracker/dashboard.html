@@ -1,30 +1,80 @@
 {% extends "tracker/base.html" %}
+
 {% block title %}Dashboard · FocusGrid{% endblock %}
 
 {% block content %}
-  <section class="stats">
+
+  <div class="stat-row">
     <div class="stat">
-      <span class="stat-label">Total focus</span>
-      <span class="stat-value">{{ total_minutes }}<small>min</small></span>
+      <span class="stat-value">{{ total_minutes }}</span>
+      <span class="stat-label">minutes focused (all time)</span>
     </div>
     <div class="stat">
-      <span class="stat-label">Habits done</span>
-      <span class="stat-value">{{ done_count }}<small>/{{ habit_total }}</small></span>
+      <span class="stat-value">{{ done_count }}/{{ habit_total }}</span>
+      <span class="stat-label">habits done today</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">{{ today_sessions|length }}</span>
+      <span class="stat-label">sessions today</span>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Last 14 days</h2>
+      <a class="muted" href="{% url 'grid' %}">full grid →</a>
+    </div>
+    <div class="mini-grid">
+      {% for day in daily %}
+        <div class="mini-cell {% if day.minutes >= 90 %}mini-l4{% elif day.minutes >= 45 %}mini-l3{% elif day.minutes >= 20 %}mini-l2{% elif day.minutes > 0 %}mini-l1{% else %}mini-l0{% endif %}"
+             title="{{ day.date|date:'Y-m-d' }} — {{ day.minutes }} min">
+          <span class="mini-day">{{ day.date|date:"j" }}</span>
+        </div>
+      {% endfor %}
     </div>
   </section>
 
   <section class="card">
-    <h2>Recent sessions</h2>
+    <div class="card-head">
+      <h2>Today's sessions</h2>
+      <a class="muted" href="{% url 'timer' %}">start one →</a>
+    </div>
     <ul class="session-list">
       {% for s in today_sessions %}
-        <li>
-          <span class="s-name">{{ s.task_name }}</span>
-          <span class="s-cat">{{ s.get_category_display }}</span>
-          <span class="s-min">{{ s.actual_minutes }}m</span>
+        <li class="session-row">
+          <span class="session-name">{{ s.task_name }}</span>
+          <span class="session-cat">{{ s.get_category_display }}</span>
+          <span class="session-time">
+            {% if s.is_completed %}{{ s.actual_minutes }} min{% elif s.is_running %}running…{% else %}paused{% endif %}
+          </span>
         </li>
       {% empty %}
-        <li class="muted">No sessions yet — start one.</li>
+        <li class="muted">Nothing yet today. Open the timer and start your first focus block.</li>
       {% endfor %}
     </ul>
   </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Habits today</h2>
+      <a class="muted" href="{% url 'habits' %}">manage →</a>
+    </div>
+    <ul class="habit-list">
+      {% for habit in habits %}
+        <li class="habit-row">
+          <span class="habit-icon">{{ habit.icon }}</span>
+          <span class="habit-name">{{ habit.name }}</span>
+          <span class="habit-status">
+            {% if habit.today_status == 'done' %}✓ done
+            {% elif habit.today_status == 'partial' %}◐ partial
+            {% elif habit.today_status == 'missed' %}✗ missed
+            {% else %}—{% endif %}
+          </span>
+        </li>
+      {% empty %}
+        <li class="muted">No habits yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
 {% endblock %}
