@@ -1,0 +1,45 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}Timer · FocusGrid{% endblock %}
+
+{% block content %}
+  <section class="timer-card">
+    <h1 class="timer-title" id="task-name">No session running</h1>
+    <p class="timer-sub" id="task-meta"></p>
+
+    <div class="timer-display" id="display">00:00:00</div>
+
+    <div class="timer-actions">
+      <button id="btn-start" class="btn btn-primary">Start</button>
+      <button id="btn-pause" class="btn" hidden>Pause</button>
+      <button id="btn-resume" class="btn" hidden>Resume</button>
+      <button id="btn-finish" class="btn btn-danger" hidden>Finish</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Start a new session</h2>
+    <form id="start-form" class="start-form">
+      <label>
+        What are you working on?
+        <input type="text" name="task_name" id="task_name"
+               placeholder="e.g. Linear regression lecture" required>
+      </label>
+      <label>
+        Category
+        <select name="category" id="category">
+          <option value="study">Study</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>
+        Planned minutes
+        <input type="number" name="planned_minutes" id="planned_minutes"
+               value="25" min="1" max="480">
+      </label>
+      <button type="submit" class="btn btn-primary">Start focusing</button>
+    </form>
+  </section>
+{% endblock %}
