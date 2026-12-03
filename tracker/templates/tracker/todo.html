@@ -1,0 +1,33 @@
+﻿{% extends "tracker/base.html" %}
+{% block title %}To-do · FocusGrid{% endblock %}
+{% block content %}
+  <section class="card">
+    <div class="card-head">
+      <h2>To-do list</h2>
+      <span class="muted" id="todo-count">{{ done }} / {{ total }} done</span>
+    </div>
+
+    <form id="todo-form" class="todo-add">
+      {% csrf_token %}
+      <input id="todo-title" type="text" placeholder="Add a task…" autocomplete="off" required>
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ today }}</h2>
+    </div>
+    <ul id="todo-list" class="todo-list">
+      {% for item in items %}
+        <li class="todo-item" data-id="{{ item.id }}">
+          <input type="checkbox" class="todo-check" id="todo-{{ item.id }}" {% if item.completed %}checked{% endif %}>
+          <label class="todo-title" for="todo-{{ item.id }}" style="{% if item.completed %}text-decoration:line-through;opacity:.55{% endif %}">{{ item.title }}</label>
+          <button class="btn btn-sm todo-delete">Delete</button>
+        </li>
+      {% empty %}
+        <li class="muted todo-empty">Nothing here yet — add your first task above.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

@@ -1,211 +1,119 @@
-/* ============================================================
-   FocusGrid — GitHub-dark theme
-   One file, every page. Ordered:
-   1. variables   2. reset   3. layout   4. components
-   5. dashboard  6. timer   7. habits   8. grid
-   ============================================================ */
-
-/* ---------- 1. VARIABLES ---------- */
-:root{
-  --bg:#0d1117;
-  --surface:#161b22;
-  --elevated:#21262d;
-  --border:#30363d;
-  --text:#e6edf3;
-  --muted:#8b949e;
-  --accent:#58a6ff;
-  --green:#3fb950;
-  --yellow:#d29922;
-  --red:#f85149;
+﻿:root{
+  --bg:#0d1117;--surface:#161b22;--elevated:#21262d;--border:#30363d;
+  --text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;
+  --green:#3fb950;--yellow:#d29922;--red:#f85149;
 }
-
-/* ---------- 2. RESET ---------- */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:14px;
-  line-height:1.5;
-}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3{margin:0;font-weight:600}
 ul{list-style:none;margin:0;padding:0}
-
-/* ---------- 3. LAYOUT ---------- */
-.topbar{
-  display:flex;align-items:center;gap:22px;
-  padding:14px 24px;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:10;
-}
-.logo{font-weight:700;font-size:16px;color:var(--text);letter-spacing:-.3px}
-.topbar nav{display:flex;gap:18px}
-.topbar nav a{color:var(--muted);font-size:14px}
+.topbar{display:flex;align-items:center;gap:22px;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.logo{font-weight:700;font-size:16px;letter-spacing:-.3px}
+.topbar nav{display:flex;gap:18px;align-items:center}
+.topbar nav a,.menu-btn{color:var(--muted);font-size:14px}
 .topbar nav a:hover{color:var(--text);text-decoration:none}
-
-.container{max-width:940px;margin:0 auto;padding:24px 20px 60px}
-
-/* ---------- 4. COMPONENTS ---------- */
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:18px;
-  margin-bottom:18px;
-}
-.card-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:14px;
-}
+.has-menu{position:relative}
+.menu-btn{background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;padding:0}
+.menu-btn:hover{color:var(--text)}
+.menu{position:absolute;top:100%;left:0;margin-top:10px;min-width:200px;background:var(--elevated);border:1px solid var(--border);border-radius:8px;padding:6px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:30}
+.menu.open{display:block}
+.menu a{display:block;padding:8px 11px;border-radius:5px;color:var(--text);font-size:13px}
+.menu a:hover{background:var(--surface);text-decoration:none;color:var(--accent)}
+.container{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .card-head h2{font-size:16px}
 .muted{color:var(--muted);font-size:12px}
-
-.btn{
-  background:var(--elevated);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:8px 16px;
-  font-size:13px;
-  font-weight:500;
-  font-family:inherit;
-  cursor:pointer;
-}
+.btn{background:var(--elevated);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 16px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#0d1117}
 .btn-primary:hover{background:#79b8ff;border-color:#79b8ff;color:#0d1117}
-.btn-danger{background:transparent;border-color:var(--red);color:var(--red)}
-.btn-danger:hover{background:var(--red);border-color:var(--red);color:#0d1117}
-
-/* ---------- 5. DASHBOARD ---------- */
-.stat-row{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin-bottom:18px;
-}
-.stat{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:16px 18px;
-  display:flex;flex-direction:column;gap:4px;
-}
+.btn-sm{padding:4px 10px;font-size:12px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .stat-value{font-size:26px;font-weight:700;color:var(--accent);line-height:1.1}
 .stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-
 .mini-grid{display:flex;gap:4px;flex-wrap:wrap}
-.mini-cell{
-  width:34px;height:34px;border-radius:5px;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--border);
-}
-.mini-day{font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
-.mini-l0{background:#161b22}
-.mini-l1{background:#0e4429}
-.mini-l2{background:#006d32}
-.mini-l3{background:#26a641}
-.mini-l4{background:#39d353}
-
-.session-list{margin:0;padding:0;list-style:none}
-.session-row{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 2px;border-bottom:1px solid var(--border);font-size:14px;
-}
+.mini-cell{width:34px;height:34px;border-radius:5px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);font-size:11px;font-weight:600}
+.mini-day{color:rgba(255,255,255,.75)}
+.mini-l0{background:#161b22}.mini-l1{background:#0e4429}.mini-l2{background:#006d32}
+.mini-l3{background:#26a641}.mini-l4{background:#39d353}
+.session-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--border)}
 .session-row:last-child{border-bottom:none}
 .session-name{flex:1}
-.session-cat{
-  font-size:11px;color:var(--muted);
-  border:1px solid var(--border);border-radius:999px;padding:2px 9px;
-}
+.session-cat{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 9px}
 .session-time{font-size:12px;color:var(--muted);min-width:70px;text-align:right}
-
-/* ---------- 6. TIMER ---------- */
-.timer-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:40px 28px;text-align:center;margin-bottom:18px;
-}
+.timer-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:40px 28px;text-align:center;margin-bottom:18px}
 .timer-title{font-size:20px;margin-bottom:4px}
 .timer-sub{color:var(--muted);font-size:13px;margin-bottom:24px;min-height:20px}
-.timer-display{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:64px;font-weight:700;letter-spacing:-2px;
-  color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:28px;
-}
+.timer-display{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:64px;font-weight:700;letter-spacing:-2px;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:28px}
 .timer-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-
 .start-form{display:flex;flex-direction:column;gap:14px;max-width:420px}
-.start-form label{
-  display:flex;flex-direction:column;gap:6px;
-  font-size:12px;color:var(--muted);
-}
-.start-form input,.start-form select{
-  background:var(--bg);border:1px solid var(--border);border-radius:6px;
-  color:var(--text);padding:9px 11px;font-size:14px;font-family:inherit;
-}
-.start-form input:focus,.start-form select:focus{
-  outline:none;border-color:var(--accent);
-}
+.start-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.start-form input,.start-form select{background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 11px;font-size:14px;font-family:inherit}
+.start-form input:focus,.start-form select:focus{outline:none;border-color:var(--accent)}
 .start-form button{margin-top:6px;align-self:flex-start}
-
-/* ---------- 7. HABITS ---------- */
-.habit-list{list-style:none;margin:0;padding:0}
-.habit-row{
-  display:flex;align-items:center;gap:12px;
-  padding:11px 2px;border-bottom:1px solid var(--border);
-}
+.habit-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .habit-row:last-child{border-bottom:none}
 .habit-icon{font-size:17px;width:24px;text-align:center}
 .habit-name{flex:1;font-size:14px}
 .habit-status{font-size:12px;color:var(--muted);min-width:76px}
 .habit-buttons{display:flex;gap:6px}
-.chip{
-  background:var(--elevated);border:1px solid var(--border);color:var(--muted);
-  border-radius:999px;padding:4px 12px;font-size:12px;
-  font-family:inherit;cursor:pointer;
-}
+.chip{background:var(--elevated);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 12px;font-size:12px;font-family:inherit;cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--text)}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#0d1117}
 .chip-done.active{background:var(--green);border-color:var(--green);color:#fff}
 .chip-partial.active{background:var(--yellow);border-color:var(--yellow);color:#0d1117}
+
 .chip-missed.active{background:var(--red);border-color:var(--red);color:#fff}
-
-.habit-strip{display:flex;gap:3px;flex-wrap:wrap;margin-top:10px}
-.strip-cell{
-  width:26px;height:26px;border-radius:4px;background:var(--elevated);
-  border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;color:var(--muted);
-}
-.strip-full{background:var(--green);border-color:var(--green);color:#fff}
-
-/* ---------- 8. GRID ---------- */
-.legend{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
-.legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
-.grid-wrap{
-  display:flex;gap:8px;align-items:flex-start;
-  overflow-x:auto;padding-bottom:8px;
-}
-.grid-days{
-  display:flex;flex-direction:column;gap:3px;
-  font-size:10px;color:var(--muted);padding-top:1px;
-}
-.grid-days span{height:11px;line-height:11px}
-.grid{display:flex;gap:3px}
+.habit-strip{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.strip-cell{width:30px;height:30px;border-radius:5px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--muted)}
+.strip-full{background:#0e4429;border-color:#26a641;color:#7ee787}
+.grid-wrap{display:flex;gap:6px;align-items:flex-start}
+.grid-days{display:flex;flex-direction:column;gap:3px;padding-top:1px}
+.grid-days span{height:11px;line-height:11px;font-size:9px;color:var(--muted)}
+.grid{display:flex;gap:3px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .grid-col{display:flex;flex-direction:column;gap:3px}
-.grid-cell{width:11px;height:11px;border-radius:2px;background:var(--elevated)}
-.grid-future{opacity:.25}
+.grid-cell{width:11px;height:11px;border-radius:2px;background:#161b22;border:1px solid rgba(240,246,252,.06)}
+.grid-cell.l1{background:#0e4429}.grid-cell.l2{background:#006d32}
+.grid-cell.l3{background:#26a641}.grid-cell.l4{background:#39d353}
+.grid-cell.grid-future{background:transparent;border-color:transparent}
+.legend{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.legend i.l0{background:#161b22}.legend i.l1{background:#0e4429}.legend i.l2{background:#006d32}
+.legend i.l3{background:#26a641}.legend i.l4{background:#39d353}
+.hint{color:var(--muted);font-size:12px;margin-top:10px}
+@media (max-width:640px){.stat-row{grid-template-columns:1fr}.timer-display{font-size:44px}.container{padding:16px 12px 50px}}
 
-.l0{background:#161b22}
-.l1{background:#0e4429}
-.l2{background:#006d32}
-.l3{background:#26a641}
-.l4{background:#39d353}
+/* ---- Tracker day-fill colours (0/6 .. 6/6) ---- */
+.k0{background:#161b22}.k1{background:#8b2b2b}.k2{background:#7a4a1e}
+.k3{background:#a34a26}.k4{background:#d29922}.k5{background:#7ac74f}.k6{background:#3fb950}
+.grid-cell.k1,.legend i.k1{background:#8b2b2b}
+.grid-cell.k2,.legend i.k2{background:#7a4a1e}
+.grid-cell.k3,.legend i.k3{background:#a34a26}
+.grid-cell.k4,.legend i.k4{background:#d29922}
+.grid-cell.k5,.legend i.k5{background:#7ac74f}
+.grid-cell.k6,.legend i.k6{background:#3fb950}
 
-/* ---------- RESPONSIVE ---------- */
-@media(max-width:640px){
-  .stat-row{grid-template-columns:1fr}
-  .timer-display{font-size:44px}
-  .habit-row{flex-wrap:wrap}
-  .habit-buttons{width:100%;margin-top:4px}
-}
+/* ---- Colour key inside the Tracker menu ---- */
+.menu-key{margin-top:8px;padding:10px 11px;border-top:1px solid var(--border)}
+.key-title{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px}
+.key-title-gap{margin-top:12px}
+.key-row{display:flex;gap:3px}
+.key-row i{width:16px;height:12px;border-radius:2px;display:inline-block;border:1px solid rgba(240,246,252,.08)}
+.key-labels{display:flex;gap:0;margin-top:3px}
+.key-labels span{width:19px;font-size:9px;color:var(--muted);text-align:center}
+.key-note{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* ---- To-do list ---- */
+.todo-add{display:flex;gap:8px;align-items:center}
+.todo-add input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 11px;font-size:14px;font-family:inherit}
+.todo-add input:focus{outline:none;border-color:var(--accent)}
+.todo-item{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--border)}
+.todo-item:last-child{border-bottom:none}
+.todo-check{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.todo-title{flex:1;font-size:14px;cursor:pointer}
+.todo-empty{padding:12px 2px}

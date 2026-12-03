@@ -1,0 +1,20 @@
+﻿{% extends "tracker/base.html" %}
+{% block title %}To-do grid · FocusGrid{% endblock %}
+{% block content %}
+  <section class="card">
+    <div class="card-head">
+      <h2>To-do grid</h2>
+      <div class="legend">
+        <span>Less</span>
+        <i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k6"></i>
+        <span>More</span>
+      </div>
+    </div>
+    <div class="grid-wrap">
+      <div class="grid-days"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+      <div class="grid" id="grid" data-kind="todo"></div>
+    </div>
+    <p class="muted" id="grid-summary"></p>
+    <p class="hint">Each square shows how many to-do items you completed that day.</p>
+  </section>
+{% endblock %}
